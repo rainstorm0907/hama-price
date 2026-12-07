@@ -1,5 +1,6 @@
 import { ArrowUp } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { ACCOUNT_FEATURES_ENABLED } from '../config/features';
 import { SideChatbotButton } from './SideChatbotButton';
 import { SideNotificationButton } from './SideNotificationButton';
 import { SidePriceCompareButton } from './SidePriceCompareButton';
@@ -90,35 +91,39 @@ export function SideButtons({
           onOpenPriceCompare();
         }}
       />
-      <SideChatbotButton
-        key={chatSessionKey}
-        activeProduct={activeProduct}
-        activeProductRequestId={activeProductRequestId}
-        isOpen={activePanel === 'chatbot'}
-        onToggle={() => {
-          if (!isLoggedIn) {
-            onLoginRequired();
-            return;
-          }
-          togglePanel('chatbot');
-        }}
-        onProductSelect={(product) => {
-          onPanelChange(null);
-          onProductSelect?.(product);
-        }}
-      />
-      <SideNotificationButton
-        isOpen={activePanel === 'notification'}
-        onClose={() => onPanelChange(null)}
-        onProductSelect={onProductSelect}
-        onToggle={() => {
-          if (!isLoggedIn) {
-            onLoginRequired();
-            return;
-          }
-          togglePanel('notification');
-        }}
-      />
+      {ACCOUNT_FEATURES_ENABLED ? (
+        <SideChatbotButton
+          key={chatSessionKey}
+          activeProduct={activeProduct}
+          activeProductRequestId={activeProductRequestId}
+          isOpen={activePanel === 'chatbot'}
+          onToggle={() => {
+            if (!isLoggedIn) {
+              onLoginRequired();
+              return;
+            }
+            togglePanel('chatbot');
+          }}
+          onProductSelect={(product) => {
+            onPanelChange(null);
+            onProductSelect?.(product);
+          }}
+        />
+      ) : null}
+      {ACCOUNT_FEATURES_ENABLED ? (
+        <SideNotificationButton
+          isOpen={activePanel === 'notification'}
+          onClose={() => onPanelChange(null)}
+          onProductSelect={onProductSelect}
+          onToggle={() => {
+            if (!isLoggedIn) {
+              onLoginRequired();
+              return;
+            }
+            togglePanel('notification');
+          }}
+        />
+      ) : null}
     </div>
   );
 }

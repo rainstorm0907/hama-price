@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { ACCOUNT_FEATURES_ENABLED } from '../config/features';
 import { hairline } from '../styles/hairline';
 import type { AuthMode } from './AuthModal';
 
@@ -8,7 +9,11 @@ type HeaderProps = {
   onLogout: () => void;
 };
 
-export function Header(_props: HeaderProps) {
+export function Header({ isLoggedIn, onAuthOpen, onLogout }: HeaderProps) {
+  const navigate = useNavigate();
+  const secondaryButtonClass = `inline-flex h-12 w-[112px] items-center justify-center rounded-[18px] text-base font-black transition-colors ${hairline.secondaryButton} ${hairline.focus}`;
+  const primaryButtonClass = `inline-flex h-12 w-[112px] items-center justify-center rounded-[18px] text-base font-black transition-colors ${hairline.primaryButton} ${hairline.focus}`;
+
   return (
     <header className={hairline.header}>
       <div className="max-w-[1440px] mx-auto flex items-center justify-between h-20 px-8">
@@ -23,13 +28,48 @@ export function Header(_props: HeaderProps) {
             className="h-11 w-auto object-contain"
           />
         </Link>
-        <div
-          className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-neutral-50 px-4 py-2 text-xs font-semibold text-neutral-600"
-          title="45,249건 실운영 수집 스냅샷 기반 검색·시세 체험 전용 데모입니다."
-        >
-          <span className="h-2 w-2 rounded-full bg-emerald-500" />
-          검색·시세 체험 데모 · 45,249건 스냅샷
-        </div>
+        {ACCOUNT_FEATURES_ENABLED ? (
+          <nav
+            aria-label="메인 네비게이션"
+            className="grid w-[240px] grid-cols-2 gap-4"
+          >
+            {isLoggedIn ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => navigate('/mypage')}
+                  className={primaryButtonClass}
+                >
+                  프로필
+                </button>
+                <button
+                  type="button"
+                  onClick={onLogout}
+                  className={secondaryButtonClass}
+                >
+                  로그아웃
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => onAuthOpen('login')}
+                  className={primaryButtonClass}
+                >
+                  로그인
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onAuthOpen('signup')}
+                  className={secondaryButtonClass}
+                >
+                  회원가입
+                </button>
+              </>
+            )}
+          </nav>
+        ) : null}
       </div>
     </header>
   );

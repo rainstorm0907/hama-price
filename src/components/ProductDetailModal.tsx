@@ -16,6 +16,7 @@ import {
   removeWishlist,
   updateWishlistAlert,
 } from '../api/mypageApi';
+import { ACCOUNT_FEATURES_ENABLED } from '../config/features';
 import { useModalScrollLock } from '../hooks/useModalScrollLock';
 import {
   useProductDetailQuery,
@@ -444,7 +445,13 @@ export function ProductDetailModal({
 
             <div className="mt-auto pt-8">
               <div className="h-px w-full bg-[#C9CFDA]" />
-              <div className="mt-5 grid grid-cols-[1fr_64px_64px_64px] gap-3">
+              <div
+                className={`mt-5 grid gap-3 ${
+                  ACCOUNT_FEATURES_ENABLED
+                    ? 'grid-cols-[1fr_64px_64px_64px]'
+                    : 'grid-cols-1'
+                }`}
+              >
                 <button
                   type="button"
                   onClick={handleCompareAdd}
@@ -453,46 +460,52 @@ export function ProductDetailModal({
                   <ShoppingBasket className="h-5 w-5" aria-hidden="true" />
                   가격 비교 리스트에 추가
                 </button>
-                <button
-                  type="button"
-                  aria-label={isWished ? '찜 해제하기' : '찜하기'}
-                  onClick={handleWishToggle}
-                  className={`inline-flex h-16 min-h-16 w-16 min-w-16 items-center justify-center rounded-xl border text-sm font-black transition focus:outline-none focus:ring-2 focus:ring-rose-300 focus:ring-offset-2 ${
-                    isWished
-                      ? 'border-rose-300 bg-rose-50 text-rose-600'
-                      : 'border-[#C9CFDA] bg-white text-rose-500 hover:bg-rose-50'
-                  }`}
-                  aria-pressed={isWished}
-                >
-                  <Heart
-                    className={isWished ? 'h-6 w-6 fill-current' : 'h-6 w-6'}
-                    aria-hidden="true"
-                  />
-                </button>
-                <button
-                  type="button"
-                  aria-label="챗봇으로 상품 문의하기"
-                  onClick={openChatbot}
-                  className={`inline-flex h-16 min-h-16 w-16 min-w-16 items-center justify-center rounded-xl border border-[#C9CFDA] bg-white text-gray-950 transition hover:border-[#AEB6C2] hover:bg-[#FDFDFE] ${hairline.focus}`}
-                >
-                  <Bot className="h-6 w-6" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  aria-label={isAlertEnabled ? '알림 해제하기' : '알림 설정하기'}
-                  onClick={handleAlertToggle}
-                  className={`inline-flex h-16 min-h-16 w-16 min-w-16 items-center justify-center rounded-xl border text-sm font-black transition focus:outline-none focus:ring-2 focus:ring-amber-300 focus:ring-offset-2 ${
-                    isAlertEnabled
-                      ? 'border-amber-300 bg-amber-50 text-amber-600'
-                      : 'border-[#C9CFDA] bg-white text-amber-500 hover:bg-amber-50'
-                  }`}
-                  aria-pressed={isAlertEnabled}
-                >
-                  <Bell
-                    className={isAlertEnabled ? 'h-6 w-6 fill-current' : 'h-6 w-6'}
-                    aria-hidden="true"
-                  />
-                </button>
+                {ACCOUNT_FEATURES_ENABLED ? (
+                  <button
+                    type="button"
+                    aria-label={isWished ? '찜 해제하기' : '찜하기'}
+                    onClick={handleWishToggle}
+                    className={`inline-flex h-16 min-h-16 w-16 min-w-16 items-center justify-center rounded-xl border text-sm font-black transition focus:outline-none focus:ring-2 focus:ring-rose-300 focus:ring-offset-2 ${
+                      isWished
+                        ? 'border-rose-300 bg-rose-50 text-rose-600'
+                        : 'border-[#C9CFDA] bg-white text-rose-500 hover:bg-rose-50'
+                    }`}
+                    aria-pressed={isWished}
+                  >
+                    <Heart
+                      className={isWished ? 'h-6 w-6 fill-current' : 'h-6 w-6'}
+                      aria-hidden="true"
+                    />
+                  </button>
+                ) : null}
+                {ACCOUNT_FEATURES_ENABLED ? (
+                  <button
+                    type="button"
+                    aria-label="챗봇으로 상품 문의하기"
+                    onClick={openChatbot}
+                    className={`inline-flex h-16 min-h-16 w-16 min-w-16 items-center justify-center rounded-xl border border-[#C9CFDA] bg-white text-gray-950 transition hover:border-[#AEB6C2] hover:bg-[#FDFDFE] ${hairline.focus}`}
+                  >
+                    <Bot className="h-6 w-6" aria-hidden="true" />
+                  </button>
+                ) : null}
+                {ACCOUNT_FEATURES_ENABLED ? (
+                  <button
+                    type="button"
+                    aria-label={isAlertEnabled ? '알림 해제하기' : '알림 설정하기'}
+                    onClick={handleAlertToggle}
+                    className={`inline-flex h-16 min-h-16 w-16 min-w-16 items-center justify-center rounded-xl border text-sm font-black transition focus:outline-none focus:ring-2 focus:ring-amber-300 focus:ring-offset-2 ${
+                      isAlertEnabled
+                        ? 'border-amber-300 bg-amber-50 text-amber-600'
+                        : 'border-[#C9CFDA] bg-white text-amber-500 hover:bg-amber-50'
+                    }`}
+                    aria-pressed={isAlertEnabled}
+                  >
+                    <Bell
+                      className={isAlertEnabled ? 'h-6 w-6 fill-current' : 'h-6 w-6'}
+                      aria-hidden="true"
+                    />
+                  </button>
+                ) : null}
               </div>
             </div>
           </div>

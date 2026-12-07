@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import { fetchCurrentUser, logout } from './api/auth';
 import { fetchAdminStatus, saveRecentItem } from './api/mypageApi';
+import { ACCOUNT_FEATURES_ENABLED } from './config/features';
 import { AuthModal } from './components/AuthModal';
 import type { AuthMode } from './components/AuthModal';
 import { Header } from './components/Header';
@@ -30,7 +31,7 @@ export function AppRoot() {
   const [authMode, setAuthMode] = useState<AuthMode | null>(null);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
-  const [isAuthChecked, setIsAuthChecked] = useState(false);
+  const [isAuthChecked, setIsAuthChecked] = useState(!ACCOUNT_FEATURES_ENABLED);
   const isBlockingModalOpen = Boolean(selectedProduct) || isPriceCompareOpen;
 
   useEffect(() => {
@@ -66,6 +67,10 @@ export function AppRoot() {
   }, []);
 
   useEffect(() => {
+    if (!ACCOUNT_FEATURES_ENABLED) {
+      return;
+    }
+
     fetchCurrentUser()
       .then(async () => {
         setIsLoggedIn(true);

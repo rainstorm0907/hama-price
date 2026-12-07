@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { ACCOUNT_FEATURES_ENABLED } from '../config/features';
 import { hairline } from '../styles/hairline';
 
 type BannerAction = 'randomSearch' | 'focusSearch' | 'scrollProducts' | 'openMypage';
@@ -18,17 +19,15 @@ type BannerItem = {
 };
 
 const objectSearchKeywords = [
-  '의자',
-  '책상',
-  '소파',
-  '조명',
-  '선반',
-  '러그',
-  '화분',
-  '스피커',
+  '세이코',
+  '만년필',
+  '핫토이',
+  '메탈빌드',
+  '레고',
+  '키보드',
 ];
 
-const bannerItems: BannerItem[] = [
+const allBannerItems: BannerItem[] = [
   {
     image: '/hama_ban1.jpg',
     alt: '밝은 공간과 선반 위 생활 오브제가 있는 배너',
@@ -76,6 +75,10 @@ const bannerItems: BannerItem[] = [
     contentClass: 'items-start text-left',
   },
 ];
+
+const bannerItems = allBannerItems.filter(
+  (item) => ACCOUNT_FEATURES_ENABLED || item.action !== 'openMypage',
+);
 
 export function Banner() {
   const navigate = useNavigate();
